@@ -42,3 +42,6 @@ registar_cliente(
     edad=30,
     nombre="Francisco"
 )
+
+mostrar_separador("ARGUMENTOS NOMBRADOS y Keyword Arguments")
+registar_cliente("Juan", ciudad="Matagalpa", edad=40)
