@@ -1,0 +1,81 @@
+#####3.1. ValueError
+Se produce cuando una operación recibe un valor del tipo esperado, pero que no puede utilizarse
+ correctamente en esa operación.
+
+Ejemplo:
+cantidad = int("cinco")
+
+También:
+precio = float("abc")
+
+La conversión falla porque el contenido no representa un número válido.
+Situación real: un sistema de ventas solicita la cantidad de unidades, pero el usuario escribe "muchos".
+
+# ZeroDivisionError
+
+Se produce cuando intentamos dividir entre cero.
+
+total = 500
+
+cantidad = 0
+
+promedio = total / cantidad
+
+Situación real: un sistema intenta calcular el promedio de una venta dividiendo entre cero productos.
+
+# IndexError
+
+Se produce cuando intentamos acceder a una posición inexistente de una lista o tupla.
+
+productos = [
+    "Arroz",
+    "Frijoles",
+    "Leche"
+]
+
+print(productos[5])
+
+Los índices existentes son 0, 1 y 2.
+
+Situación real: una tienda tiene tres productos registrados y el usuario intenta consultar el producto número 6 mediante un índice.
+
+#  KeyError
+
+Se produce cuando intentamos consultar una clave que no existe en un diccionario.
+
+cliente = {
+    "nombre": "Carlos",
+    "ciudad": "Managua"
+}
+
+print(cliente["telefono"])
+
+Situación real: una ficha de cliente no tiene registrado su teléfono y el programa intenta consultarlo directamente.
+
+#  TypeError
+
+Aparece cuando intentamos realizar una operación incompatible con los tipos de datos involucrados.
+
+Ejemplo:
+
+edad = 25
+
+mensaje = "Edad: " + edad
+
+print(mensaje)
+
+Resultado:
+
+TypeError
+
+Una solución sería:
+
+mensaje = "Edad: " + str(edad)
+
+print(mensaje)
+
+O utilizar una cadena formateada:
+
+print(f"Edad: {edad}")
+
+Situación real: una aplicación intenta unir texto con un número sin convertirlo.

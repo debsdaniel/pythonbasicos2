@@ -1,0 +1,36 @@
+Situación:
+
+Una tienda necesita registrar la cantidad de unidades solicitadas por un cliente.
+
+El programa debe solicitar una cantidad y determinar si puede procesarse.
+
+Requerimientos
+
+Solicitar la cantidad de unidades.
+
+Convertir el valor a entero utilizando int().
+
+Si el usuario introduce texto no numérico, controlar el ValueError.
+
+Si introduce cero o un número negativo, mostrar un mensaje de validación.
+
+Si introduce un número positivo, confirmar el registro.
+
+Utilizar try, except, else y finally.
+
+Ejemplo esperado: caso correcto
+
+Ingrese la cantidad de unidades: 5
+
+Cantidad registrada: 5
+Pedido aceptado.
+
+Fin del proceso.
+
+Ejemplo esperado: entrada incorrecta
+
+Ingrese la cantidad de unidades: cinco
+
+Error: debe introducir un número entero.
+
+Fin del proceso.
