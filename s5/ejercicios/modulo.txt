@@ -1,0 +1,28 @@
+proyecto/
+│
+├── main.py         : Coordinar la ejecución del programa
+├── ventas.py       : Operaciones relacionadas con ventas
+├── inventario.py   : Consultas y Actualización de inventario
+└── reportes.py     : Generación de Reportes
+
+
+sesion_05_funciones/
+│
+└── gestor_inventario/
+    │
+    ├── main.py
+    │
+    └── inventario.py
+
+
+Función 1: listar_productos(productos)
+    Recibe una lista de productos y muestra sus datos.
+Función 2: buscar_producto(productos, codigo)
+    Busca un producto por su código y devuelve el diccionario encontrado. Si no existe, devuelve None.
+Función 3: filtrar_bajo_stock(productos, limite=5)
+    Devuelve una nueva lista con los productos que tengan existencias menores o iguales al límite indicado.
+Función 4: calcular_valor_inventario(productos)
+    Calcula y devuelve el valor total del inventario.
+Función 5: registrar_entrada(productos, codigo, cantidad)
+    Busca un producto y actualiza sus existencias. Devuelve True cuando logra actualizarlo y False cuando
+        los datos no son válidos o no existe el producto.
