@@ -9,7 +9,8 @@ try:
     else:
         resultado = precio_unitario / cnt
 
-    indice = int(input("Ingrese la índice del elemento:"))
+    #indice = int(input("Ingrese la índice del elemento:"))
+    indice = 5
     productos = [
         "Arroz",
         "Frijoles",
