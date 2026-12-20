@@ -1,20 +1,26 @@
+import sqlite3
 import tkinter as tk
 
 from tkinter import messagebox
-from calculos import *
-from base_datos import guardar_gasto
+from base_datos import (
+    guardar_gasto,
+    obtener_gastos,
+    actualizar_gasto,
+    eliminar_gasto_bd
+)
 
 # ==========================================
 # DATOS DEL PROGRAMA
 # ==========================================
 
-# gastos = []
-
-# SQLite
+# SQLite es el almacenamiento principal
 
 estado = {
-    "indice_edicion": None
+    "id_edicion": None
 }
+
+# Lista auxiliar sincronizada con el Listbox para mapear cada fila a su registro en SQLite
+registros_visibles = []
 
 # gasto = {
 #     "descripcion": "Desayuno",
@@ -41,9 +47,24 @@ estado = {
 #     return resumen
 
 def actualizar_estadisticas():
-    cantidad, total, promedio = calcular_estadisticas()
+    try:
+        registros = obtener_gastos()
+    except sqlite3.Error as error:
+        messagebox.showerror("Error de base de datos", f"No se pudieron calcular las estadísticas:\n{error}")
+        return
 
-    resumen = calcular_por_categoria()
+    cantidad = len(registros)
+    total = sum(gasto["monto"] for gasto in registros)
+    promedio = total / cantidad if cantidad > 0 else 0
+
+    resumen = {}
+    for gasto in registros:
+        categoria = gasto["categoria"]
+        monto = gasto["monto"]
+        if categoria in resumen:
+            resumen[categoria] += monto
+        else:
+            resumen[categoria] = monto
 
     etiqueta_estadisticas.config(
         text=(
@@ -85,6 +106,7 @@ def eliminar_gasto():
         return
 
     indice = seleccion[0]
+    gasto = registros_visibles[indice]
 
     confirmar = messagebox.askyesno(
         "Confirmar eliminación",
@@ -94,7 +116,11 @@ def eliminar_gasto():
     if not confirmar:
         return
 
-    del gastos[indice]
+    try:
+        eliminar_gasto_bd(gasto["id"])
+    except sqlite3.Error as error:
+        messagebox.showerror("Error de base de datos", f"No se pudo eliminar el gasto:\n{error}")
+        return
 
     actualizar_lista()
     actualizar_total()
@@ -106,12 +132,19 @@ def eliminar_gasto():
 
 def actualizar_lista():
     """
-    Limpia y vuelve a cargar la lista de gastos registrados.
+    Limpia y vuelve a cargar la lista de gastos registrados desde SQLite.
     """
+    global registros_visibles
+
+    try:
+        registros_visibles = obtener_gastos()
+    except sqlite3.Error as error:
+        messagebox.showerror("Error de base de datos", f"No se pudieron cargar los gastos:\n{error}")
+        return
 
     lista_gastos.delete(0, tk.END)
 
-    for gasto in gastos:
+    for gasto in registros_visibles:
         texto = (
             f"{gasto['descripcion']} | "
             f"{gasto['categoria']} | "
@@ -122,10 +155,13 @@ def actualizar_lista():
 
 
 def actualizar_total():
-    total = 0
+    try:
+        registros = obtener_gastos()
+    except sqlite3.Error as error:
+        messagebox.showerror("Error de base de datos", f"No se pudo calcular el total:\n{error}")
+        return
 
-    for gasto in gastos:
-        total += gasto["monto"]
+    total = sum(gasto["monto"] for gasto in registros)
 
     etiqueta_total.config(
         text=f"TOTAL DE GASTOS: C$ {total:.2f}"
@@ -139,7 +175,7 @@ def seleccionar_gasto(event=None):
         return
 
     indice = seleccion[0]
-    gasto = gastos[indice]
+    gasto = registros_visibles[indice]
 
     entrada_descripcion.delete(0, tk.END)
     entrada_descripcion.insert(0, gasto["descripcion"])
@@ -151,7 +187,7 @@ def seleccionar_gasto(event=None):
     entrada_monto.delete(0, tk.END)
     entrada_monto.insert(0, str(gasto["monto"]))
 
-    estado["indice_edicion"] = indice
+    estado["id_edicion"] = gasto["id"]
     boton_registrar.config(text="Actualizar Gasto")
 
 def registrar_gasto():
@@ -204,30 +240,22 @@ def registrar_gasto():
 
         return
 
-    indice = estado["indice_edicion"]
+    id_edicion = estado["id_edicion"]
 
-    if indice is None:
-        # CREAR REGISTRO
-        gasto = {
-            "descripcion": descripcion,
-            "categoria": categoria,
-            "monto": monto
-        }
-
-        # AGREGAR A LA LISTA
-        gastos.append(gasto)
-        mensaje = "Gasto Registrado Correctamente"
-    else:
-        # registro = gastos[indice]
-        # registro["descripcion"] = descripcion
-        gastos[indice]["descripcion"] = descripcion
-        gastos[indice]["categoria"] = categoria
-        gastos[indice]["monto"] = monto
-
-        mensaje = "Gasto actualizado Correctamente"
+    try:
+        if id_edicion is None:
+            # CREAR REGISTRO EN SQLITE
+            guardar_gasto(descripcion, categoria, monto)
+            mensaje = "Gasto Registrado Correctamente"
+        else:
+            # ACTUALIZAR REGISTRO EN SQLITE
+            actualizar_gasto(id_edicion, descripcion, categoria, monto)
+            mensaje = "Gasto actualizado Correctamente"
+    except sqlite3.Error as error:
+        messagebox.showerror("Error de base de datos", f"No se pudo guardar el gasto:\n{error}")
+        return
 
     messagebox.showinfo("Información", mensaje)
-    print(gastos)
     actualizar_lista()
     actualizar_total()
     actualizar_estadisticas()
@@ -270,7 +298,7 @@ def limpiar_campos():
 
     entrada_descripcion.focus_set()
 
-    estado["indice_edicion"] = None
+    estado["id_edicion"] = None
     boton_registrar.config(text="Registrar gasto")
 
 
@@ -497,6 +525,11 @@ etiqueta_estadisticas.pack(pady=12)
 # ==========================================
 # INICIAR APLICACIÓN
 # ==========================================
+
+# Cargar datos existentes desde SQLite al iniciar
+actualizar_lista()
+actualizar_total()
+actualizar_estadisticas()
 
 entrada_descripcion.focus_set()
 
