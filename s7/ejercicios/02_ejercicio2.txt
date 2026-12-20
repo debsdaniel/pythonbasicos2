@@ -1,0 +1,25 @@
+EJERCICIO 2 – Calculadora de descuentos de una tienda (20 minutos)
+
+Práctica individual.
+
+Situación:
+
+Una tienda necesita una aplicación gráfica que permita calcular el precio final de una compra después
+ de aplicar un descuento.
+
+Requerimientos
+
+La ventana debe contener:
+Un campo para introducir el precio.
+Un campo para introducir el porcentaje de descuento.
+Un botón "Calcular".
+Un botón "Limpiar".
+Una etiqueta que muestre el resultado.
+
+Reglas:
+
+El precio debe ser numérico.
+No se permiten precios negativos.
+El descuento debe estar entre 0 y 100.
+Utilizar try/except para controlar conversiones inválidas.
+Mostrar precio original, descuento y total.

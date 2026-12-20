@@ -1,0 +1,15 @@
+Una empresa está desarrollando un pequeño programa de bienvenida para sus empleados.
+Necesita una ventana que permita introducir el nombre de una persona y mostrar un saludo cuando pulse un botón.
+
+Requerimientos
+
+Crear una ventana titulada "Formulario de saludo".
+Establecer dimensiones de 400 × 250.
+Crear un Label que solicite el nombre.
+Crear un Entry para introducir el nombre.
+Crear un botón "Saludar".
+Crear una función callback que obtenga el nombre.
+Mostrar el resultado mediante otro Label.
+
+Si el campo está vacío, mostrar un mensaje utilizando messagebox.
+Agregar un botón para limpiar el campo.
