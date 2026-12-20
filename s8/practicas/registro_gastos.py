@@ -1,13 +1,17 @@
 import tkinter as tk
 
 from tkinter import messagebox
-
+from calculos import *
+from base_datos import guardar_gasto
 
 # ==========================================
 # DATOS DEL PROGRAMA
 # ==========================================
 
-gastos = []
+# gastos = []
+
+# SQLite
+
 estado = {
     "indice_edicion": None
 }
@@ -22,30 +26,47 @@ estado = {
 # FUNCIONES DE LA APLICACIÓN
 # ==========================================
 
+# def calcular_por_categoria():
+#     resumen = {}
+
+#     for gasto in gastos:
+#         categoria = gasto["categoria"]
+#         monto = gasto["monto"]
+
+#         if categoria in resumen:
+#             resumen[categoria] += monto
+#         else:
+#             resumen[categoria] = monto
+
+#     return resumen
+
 def actualizar_estadisticas():
     cantidad, total, promedio = calcular_estadisticas()
+
+    resumen = calcular_por_categoria()
 
     etiqueta_estadisticas.config(
         text=(
             f"Gastos Registrados: {cantidad} | "
-            f"Promedio C$ {promedio:.2f}"
+            f"Promedio C$ {promedio:.2f} | "
+            f"{resumen}"
         )
     )
 
 
-def calcular_estadisticas():
-    cantidad = len(gastos)
+# def calcular_estadisticas():
+#     cantidad = len(gastos)
 
-    total = 0
-    promedio = 0
+#     total = 0
+#     promedio = 0
 
-    for gasto in gastos:
-        total += gasto["monto"]
+#     for gasto in gastos:
+#         total += gasto["monto"]
 
-    if cantidad > 0:
-        promedio = total / cantidad
+#     if cantidad > 0:
+#         promedio = total / cantidad
 
-    return cantidad, total, promedio
+#     return cantidad, total, promedio
         
 
 def eliminar_gasto():
@@ -261,7 +282,7 @@ ventana = tk.Tk()
 
 ventana.title("Registro de gastos personales")
 
-ventana.geometry("800x600")
+ventana.geometry("800x800")
 
 ventana.minsize(550, 450)
 
@@ -480,3 +501,10 @@ etiqueta_estadisticas.pack(pady=12)
 entrada_descripcion.focus_set()
 
 ventana.mainloop()
+
+
+# {
+#     "Comida": 150,
+#     "Movilidad": 50,
+#     "Servicios": 400
+# }
