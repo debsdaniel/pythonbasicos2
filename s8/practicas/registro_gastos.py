@@ -22,6 +22,67 @@ estado = {
 # FUNCIONES DE LA APLICACIÓN
 # ==========================================
 
+def actualizar_estadisticas():
+    cantidad, total, promedio = calcular_estadisticas()
+
+    etiqueta_estadisticas.config(
+        text=(
+            f"Gastos Registrados: {cantidad} | "
+            f"Promedio C$ {promedio:.2f}"
+        )
+    )
+
+
+def calcular_estadisticas():
+    cantidad = len(gastos)
+
+    total = 0
+    promedio = 0
+
+    for gasto in gastos:
+        total += gasto["monto"]
+
+    if cantidad > 0:
+        promedio = total / cantidad
+
+    return cantidad, total, promedio
+        
+
+def eliminar_gasto():
+    """
+    Elimina el gasto selecconado después de confirmar
+    """
+
+    seleccion = lista_gastos.curselection()
+    print(seleccion)
+
+    if not seleccion:
+        messagebox.showwarning(
+            "Selección Requerida",
+            "Debe Seleccionar un gasto para eliminar"
+        )
+        return
+
+    indice = seleccion[0]
+
+    confirmar = messagebox.askyesno(
+        "Confirmar eliminación",
+        "¿Elimar?"
+    )
+
+    if not confirmar:
+        return
+
+    del gastos[indice]
+
+    actualizar_lista()
+    actualizar_total()
+    actualizar_estadisticas()
+    limpiar_campos()
+
+    messagebox.showinfo("Información", "El gasto fue eliminado")
+
+
 def actualizar_lista():
     """
     Limpia y vuelve a cargar la lista de gastos registrados.
@@ -148,6 +209,7 @@ def registrar_gasto():
     print(gastos)
     actualizar_lista()
     actualizar_total()
+    actualizar_estadisticas()
     limpiar_campos()
 
     # MOSTRAR EN LISTBOX
@@ -199,7 +261,7 @@ ventana = tk.Tk()
 
 ventana.title("Registro de gastos personales")
 
-ventana.geometry("650x520")
+ventana.geometry("800x600")
 
 ventana.minsize(550, 450)
 
@@ -340,6 +402,14 @@ boton_registrar = tk.Button(
 
 boton_registrar.pack(side="left", padx=5)
 
+boton_eliminar = tk.Button(
+    marco_botones,
+    text="Eliminar",
+    command=eliminar_gasto,
+    width=12
+)
+
+boton_eliminar.pack(side="left", padx=5)
 
 boton_limpiar = tk.Button(
     marco_botones,
@@ -392,6 +462,15 @@ etiqueta_total = tk.Label(
 )
 
 etiqueta_total.pack(pady=12)
+
+etiqueta_estadisticas = tk.Label(
+    ventana,
+    text="GASTOS: 0 | Promedio: C$ 0.00 ",
+    font=("Arial", 10)
+)
+
+etiqueta_estadisticas.pack(pady=12)
+
 
 
 # ==========================================
